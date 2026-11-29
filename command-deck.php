@@ -38,7 +38,7 @@ function command_deck_enqueue() {
 	}
 
 	wp_enqueue_style( 'command-deck', COMMAND_DECK_URL . 'assets/command-deck.css', array(), COMMAND_DECK_VERSION );
-	wp_enqueue_script( 'command-deck', COMMAND_DECK_URL . 'assets/command-deck.js', array( 'wp-api-fetch' ), COMMAND_DECK_VERSION, true );
+	wp_enqueue_script( 'command-deck', COMMAND_DECK_URL . 'assets/command-deck.js', array( 'wp-api-fetch', 'wp-a11y' ), COMMAND_DECK_VERSION, true );
 }
 add_action( 'admin_enqueue_scripts', 'command_deck_enqueue' );
 
@@ -230,6 +230,8 @@ function command_deck_print_data() {
 			'untitled'    => __( '(no title)', 'command-deck' ),
 			'empty'       => __( 'Nothing matches. Try a shorter word.', 'command-deck' ),
 			'searching'   => __( 'Searching your content…', 'command-deck' ),
+			/* translators: %d: number of search results. */
+			'results'     => __( 'Results available: %d', 'command-deck' ),
 			'content'     => __( 'Content', 'command-deck' ),
 			'users'       => __( 'Users', 'command-deck' ),
 			'recent'      => __( 'Recent', 'command-deck' ),

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Screen readers now hear how many results a search found (or that nothing matched), announced once typing and searching settle, using `wp.a11y.speak()`.
 - A slow search response for an earlier query can no longer appear under a newer one, or after the palette has been closed and reopened; pending searches are now cancelled when you keep typing or close the palette.
 - Pressing Enter to confirm a word in an input method editor (Japanese, Chinese, Korean) no longer opens the highlighted result; the palette ignores keys while a composition is in progress.
 - Actions added through the `command_deck_actions` filter are now validated: entries without a title or URL are skipped, and URLs are run through `esc_url_raw()` so a `javascript:` link can't be opened from the palette.

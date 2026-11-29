@@ -13,7 +13,7 @@
 	var t = data.i18n;
 	var RECENT_KEY = 'commandDeck.recent';
 	var MAX_RECENT = 5;
-	var state = { open: false, items: [], active: 0, query: '', remote: [], loading: false, timer: null, controller: null, lastFocus: null };
+	var state = { open: false, items: [], active: 0, query: '', remote: [], loading: false, timer: null, controller: null, speakTimer: null, lastFocus: null };
 	var els = {};
 
 	/* ---------- Storage (never required, so every call is guarded) ---------- */
@@ -289,6 +289,20 @@
 		}
 
 		paintActive();
+		announce();
+	}
+
+	// Tells screen reader users how many results the search found. The count is
+	// debounced and held back while a remote search is running, so it is spoken once.
+	function announce() {
+		window.clearTimeout( state.speakTimer );
+		if ( state.loading || ! state.query.trim() || ! window.wp || ! window.wp.a11y ) {
+			return;
+		}
+		state.speakTimer = window.setTimeout( function () {
+			var count = state.items.length;
+			window.wp.a11y.speak( count ? t.results.replace( '%d', count ) : t.empty );
+		}, 500 );
 	}
 
 	function note( text, cls ) {
@@ -355,6 +369,7 @@
 		}
 		state.open = false;
 		cancelSearch();
+		window.clearTimeout( state.speakTimer );
 		els.root.classList.remove( 'is-open' );
 		document.documentElement.classList.remove( 'cd-locked' );
 		window.setTimeout( function () {
