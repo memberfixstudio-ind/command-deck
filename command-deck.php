@@ -205,6 +205,13 @@ function command_deck_actions() {
 		if ( '' === $action['url'] ) {
 			continue;
 		}
+		// Group and keys are optional, so fill in the defaults the palette expects.
+		if ( empty( $action['group'] ) || ! is_string( $action['group'] ) ) {
+			$action['group'] = __( 'Actions', 'command-deck' );
+		}
+		if ( isset( $action['keys'] ) && ! is_string( $action['keys'] ) ) {
+			unset( $action['keys'] );
+		}
 		$safe[] = $action;
 	}
 
