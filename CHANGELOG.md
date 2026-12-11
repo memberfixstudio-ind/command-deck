@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- The Recent list now ignores malformed or non-http(s) entries in browser storage, so corrupted data can no longer break the palette when it opens.
 - Actions added through `command_deck_actions` without a `group` now land under "Actions" instead of rendering an empty group heading, and a non-string `keys` value is ignored instead of breaking the search.
 - Screen readers now hear how many results a search found (or that nothing matched), announced once typing and searching settle, using `wp.a11y.speak()`.
 - A slow search response for an earlier query can no longer appear under a newer one, or after the palette has been closed and reopened; pending searches are now cancelled when you keep typing or close the palette.

@@ -21,7 +21,14 @@
 	function readRecent() {
 		try {
 			var raw = window.localStorage.getItem( RECENT_KEY );
-			return raw ? JSON.parse( raw ) : [];
+			var list = raw ? JSON.parse( raw ) : [];
+			if ( ! Array.isArray( list ) ) {
+				return [];
+			}
+			// Stored data can be stale or hand-edited, so keep only well-formed http(s) entries.
+			return list.filter( function ( r ) {
+				return r && typeof r.title === 'string' && typeof r.url === 'string' && /^https?:\/\//i.test( r.url );
+			} );
 		} catch ( e ) {
 			return [];
 		}
