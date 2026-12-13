@@ -228,6 +228,24 @@ function command_deck_actions() {
 }
 
 /**
+ * Singular labels for the post types search can return, keyed by post type slug.
+ *
+ * Lets search results say "Course" or "Membership" instead of "sfwd-courses"
+ * or "memberpressproduct".
+ *
+ * @return string[]
+ */
+function command_deck_post_type_labels() {
+	$labels = array();
+	foreach ( get_post_types( array( 'show_in_rest' => true ), 'objects' ) as $slug => $type ) {
+		if ( ! empty( $type->labels->singular_name ) && is_string( $type->labels->singular_name ) ) {
+			$labels[ $slug ] = $type->labels->singular_name;
+		}
+	}
+	return $labels;
+}
+
+/**
  * Print the palette data late, after every plugin has registered its menus.
  */
 function command_deck_print_data() {
@@ -241,6 +259,7 @@ function command_deck_print_data() {
 		'adminUrl'  => admin_url(),
 		'canUsers'  => current_user_can( 'list_users' ),
 		'isMac'     => isset( $_SERVER['HTTP_USER_AGENT'] ) && false !== stripos( sanitize_text_field( wp_unslash( $_SERVER['HTTP_USER_AGENT'] ) ), 'Mac' ),
+		'types'     => command_deck_post_type_labels(),
 		'i18n'      => array(
 			'placeholder' => __( 'Search screens, posts, pages and users…', 'command-deck' ),
 			'untitled'    => __( '(no title)', 'command-deck' ),

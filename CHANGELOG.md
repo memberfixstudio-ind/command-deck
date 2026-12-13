@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Content search results now show the post type's readable name (for example "Course" or "Membership") instead of its internal slug such as `sfwd-courses`.
 - The palette script now loads with the `defer` strategy instead of blocking the parser, and its settings tag is printed with `wp_print_inline_script_tag()` so a Content Security Policy plugin can add a nonce to it.
 - The Recent list now ignores malformed or non-http(s) entries in browser storage, so corrupted data can no longer break the palette when it opens.
 - Actions added through `command_deck_actions` without a `group` now land under "Actions" instead of rendering an empty group heading, and a non-string `keys` value is ignored instead of breaking the search.

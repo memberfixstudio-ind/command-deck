@@ -140,7 +140,7 @@
 							title: decode( r.title || t.untitled ),
 							url: data.adminUrl + 'post.php?post=' + r.id + '&action=edit',
 							group: t.content,
-							meta: r.subtype,
+							meta: ( data.types && data.types[ r.subtype ] ) || r.subtype,
 						};
 					} );
 			} ),
