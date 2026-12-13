@@ -38,7 +38,16 @@ function command_deck_enqueue() {
 	}
 
 	wp_enqueue_style( 'command-deck', COMMAND_DECK_URL . 'assets/command-deck.css', array(), COMMAND_DECK_VERSION );
-	wp_enqueue_script( 'command-deck', COMMAND_DECK_URL . 'assets/command-deck.js', array( 'wp-api-fetch', 'wp-a11y' ), COMMAND_DECK_VERSION, true );
+	wp_enqueue_script(
+		'command-deck',
+		COMMAND_DECK_URL . 'assets/command-deck.js',
+		array( 'wp-api-fetch', 'wp-a11y' ),
+		COMMAND_DECK_VERSION,
+		array(
+			'strategy'  => 'defer',
+			'in_footer' => true,
+		)
+	);
 }
 add_action( 'admin_enqueue_scripts', 'command_deck_enqueue' );
 
@@ -251,9 +260,10 @@ function command_deck_print_data() {
 		),
 	);
 
-	printf(
-		'<script id="command-deck-data">window.commandDeck = %s;</script>',
-		wp_json_encode( $data, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE )
+	// Printed through core so security plugins can add a CSP nonce to the tag.
+	wp_print_inline_script_tag(
+		'window.commandDeck = ' . wp_json_encode( $data, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE ) . ';',
+		array( 'id' => 'command-deck-data' )
 	);
 }
 add_action( 'admin_footer', 'command_deck_print_data', 1 );
