@@ -282,3 +282,20 @@ html.cd-locked {
 		transition: none;
 	}
 }
+
+/* Windows High Contrast and other forced-colour modes drop box-shadows and
+   backgrounds, so give the panel and the highlighted result real borders. */
+@media (forced-colors: active) {
+	.cd-panel {
+		border: 1px solid CanvasText;
+	}
+
+	.cd-item.is-active {
+		outline: 2px solid Highlight;
+		outline-offset: -2px;
+	}
+
+	.cd-title mark {
+		text-decoration: underline;
+	}
+}
